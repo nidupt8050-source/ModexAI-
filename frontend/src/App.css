@@ -1,0 +1,323 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #f5f5f5;
+  height: 100vh;
+  overflow: hidden;
+}
+.app {
+  display: flex;
+  height: 100vh;
+}
+.camera-panel {
+  flex: 1.25;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border-right: 1px solid #1a1a1a;
+}
+.preview {
+  width: 100%;
+  max-width: 520px;
+  height: 76vh;
+  object-fit: cover;
+  background: #111;
+  border-radius: 16px;
+  border: 1px solid #2a2a2a;
+}
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  cursor: pointer;
+  border: 1px dashed #333;
+}
+.controls {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+}
+button {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid #333;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+button:hover {
+  background: #1a1a1a;
+  border-color: #c9a87c;
+}
+button.primary {
+  background: #c9a87c;
+  color: #000;
+  border: none;
+}
+button.primary:hover {
+  background: #d4b896;
+  transform: translateY(-1px);
+}
+
+.results-panel {
+  flex: 1;
+  padding: 40px 32px;
+  overflow-y: auto;
+  background: #0a0a0a;
+}
+.brand {
+  font-size: 32px;
+  font-weight: 700;
+  color: #c9a87c;
+  letter-spacing: -0.5px;
+}
+.subtitle {
+  color: #888;
+  margin-bottom: 28px;
+  margin-top: 4px;
+}
+select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #333;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+.score-box {
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 24px;
+  animation: fadeUp 0.4s ease;
+}
+.score-number {
+  font-size: 72px;
+  font-weight: 700;
+  color: #c9a87c;
+  line-height: 1;
+}
+.score-label {
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+}
+.section-title {
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 1.5px;
+  margin: 20px 0 10px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #1f1f1f;
+  animation: fadeUp 0.35s ease;
+}
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #444;
+}
+.conf { color: #888; font-size: 13px; }
+.ai-text {
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  padding: 18px;
+  line-height: 1.65;
+  color: #e0e0e0;
+  white-space: pre-wrap;
+  animation: fadeUp 0.5s ease;
+}
+.loading, .empty-state {
+  color: #666;
+  text-align: center;
+  padding: 60px 20px;
+}
+.empty { color: #666; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.error {
+  color: #ff6b6b;
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}
+.speak-btn {
+  margin-top: 16px;
+  background: #c9a87c;
+  color: #000;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.speak-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.speak-btn:hover:not(:disabled) {
+  background: #d4b896;
+}
+
+.avatar {
+  width: 120px;
+  height: 140px;
+  margin: 20px auto;
+  text-align: center;
+}
+.avatar-face {
+  width: 90px;
+  height: 90px;
+  background: #1a1a1a;
+  border-radius: 50%;
+  margin: 0 auto 8px;
+  position: relative;
+  border: 2px solid #c9a87c;
+}
+.eye {
+  width: 12px;
+  height: 12px;
+  background: #c9a87c;
+  border-radius: 50%;
+  position: absolute;
+  top: 32px;
+}
+.eye.left { left: 22px; }
+.eye.right { right: 22px; }
+.mouth {
+  width: 28px;
+  height: 8px;
+  background: #c9a87c;
+  border-radius: 0 0 14px 14px;
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all 0.2s;
+}
+.avatar.speaking .mouth {
+  height: 16px;
+  border-radius: 50%;
+  animation: talk 0.3s infinite alternate;
+}
+@keyframes talk {
+  from { height: 8px; }
+  to { height: 18px; }
+}
+.avatar-name {
+  font-size: 14px;
+  color: #c9a87c;
+  font-weight: 600;
+}
+.key-points {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 20px;
+}
+.key-points li {
+  padding: 8px 0;
+  border-bottom: 1px solid #222;
+  font-size: 15px;
+}
+.orb {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 20px auto;
+}
+.orb-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 30% 30%, #2a2a4a, #0a0a1a);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(120, 80, 255, 0.4);
+  box-shadow: 0 0 20px rgba(100, 60, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 2;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #fff;
+}
+.orb-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transform: translate(-50%, -50%);
+  background: conic-gradient(from 0deg, transparent, #7c5cff, #a78bfa, #60a5fa, transparent);
+  opacity: 0.3;
+  filter: blur(1px);
+}
+.orb-ring.delay {
+  width: 120px;
+  height: 120px;
+  opacity: 0.15;
+  animation-delay: -1s;
+}
+.orb.active .orb-ring {
+  animation: spin 3s linear infinite;
+  opacity: 0.7;
+}
+.orb.active .orb-ring.delay {
+  animation: spin 4s linear infinite reverse;
+  opacity: 0.4;
+}
+.orb.active .orb-core {
+  box-shadow: 0 0 30px rgba(120, 80, 255, 0.6), 0 0 60px rgba(100, 60, 255, 0.3);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.orb.active .dot {
+  animation: glow 0.6s ease-in-out infinite alternate;
+}
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+}
+@keyframes glow {
+  from { box-shadow: 0 0 6px #fff; }
+  to { box-shadow: 0 0 14px #c4b5fd, 0 0 20px #7c5cff; }
+}
+.avatar-name {
+  text-align: center;
+  font-size: 14px;
+  color: #c9a87c;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
